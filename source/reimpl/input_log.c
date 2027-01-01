@@ -6,6 +6,8 @@
  */
 #include "reimpl/input_log.h"
 
+#ifdef DEBUG_SOLOADER
+
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -108,3 +110,5 @@ void input_log_hook(void) {
     gui_event_hook = hook("_ZN13CMenuGameMode10OnGUIEventERKN3GUI9SGUIEventE", OnGUIEvent);
     menu_state_hook = hook("_ZN13CMenuGameMode12SetMenuStateENS_10EMenuStateE", SetMenuState);
 }
+
+#endif
