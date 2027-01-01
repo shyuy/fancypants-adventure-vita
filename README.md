@@ -19,13 +19,24 @@ On the computer:
 
 ## Installing
 
-1. Create the game data. With this repository (needs `bash` and `unzip`):
+1. Create the game data, in one of two ways. Both check the game's version first.
+
+   **With the release files** (Windows, Linux or macOS): you need [CMake](https://cmake.org/download/) 3.18 or newer and a build tool such as Make or Ninja, but not the VitaSDK. Put your APK in the same folder as the release's `CMakeLists.txt`, open a terminal there and run:
+
+   ```sh
+   cmake -B build
+   cmake --build build
+   ```
+
+   The first command sets up the `build` folder, so it's needed the first time. The second creates the `fancypants` folder. If the APK is somewhere else, add its full path to the first command: `-DAPK=/path/to/game.apk`.
+
+   **With this repository** (needs `bash` and `unzip`): don't use the commands above here, because this repository's own `CMakeLists.txt` builds the port instead. Run:
 
    ```sh
    scripts/prepare_data.sh path/to/game.apk
    ```
 
-   This checks the game's version and creates `gamedata/fancypants`.
+   This creates `gamedata/fancypants`.
 
 2. Copy the `fancypants` folder to `ux0:data/` on the Vita, so that you have:
 
@@ -63,6 +74,9 @@ The touchscreen works as it does on a phone. The Vita's buttons are passed to th
 | "kubridge.skprx is not installed" | Check the line in `ur0:tai/config.txt`, then restart the Vita. |
 | "libshacccg.suprx is not installed" | Put it in `ur0:data/`. |
 | "you haven't installed the data files" or "Missing game data" | Check that the folders match step 2. |
+| CMake says it found 0 or several `.apk` files | Leave one APK next to the release's `CMakeLists.txt`, or use `-DAPK=`. |
+| CMake says the APK is incomplete | Use the merged APK, not an XAPK or a split APK. |
+| CMake says it isn't version 1.0.53 | Use that exact version. Others won't work. |
 | An old icon or LiveArea picture still shows | Back up your saves, delete the bubble and install the VPK again. |
 
 After a crash, the Vita usually saves a file named `psp2core-....psp2dmp` in `ux0:data/`. Include it when you report the problem, and say what you pressed last.
